@@ -1,0 +1,73 @@
+{% extends "inventory/base.html" %}
+{% block title %}Hapus Produk{% endblock %}
+{% block crumb %}Products / Delete{% endblock %}
+
+{% block content %}
+<section class="max-w-[680px] mx-auto">
+  <div class="rounded-2xl bg-white shadow-soft border border-slate-200 overflow-hidden">
+
+    <!-- header -->
+    <div class="px-6 py-5 border-b border-slate-200 flex items-center gap-3">
+      <!-- warning icon -->
+      <div class="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-rose-50 border border-rose-200 shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-semibold text-slate-800">Delete Product</h1>
+        <p class="text-sm text-slate-500 mt-0.5">Konfirmasi sebelum menghapus data. Aksi ini tidak dapat dibatalkan.</p>
+      </div>
+    </div>
+
+    <!-- body -->
+    <div class="px-6 py-6">
+
+      <!-- produk info card -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Produk yang akan dihapus</div>
+        <div class="flex items-start gap-4">
+          <!-- initial avatar -->
+          <div class="h-11 w-11 rounded-lg bg-slate-200 flex items-center justify-center shrink-0">
+            <span class="text-base font-bold text-slate-500">{{ object.nama_produk|first|upper }}</span>
+          </div>
+          <div class="flex-1">
+            <div class="text-base font-semibold text-slate-900">{{ object.nama_produk }}</div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+              <span class="text-sm text-slate-500">
+                <span class="text-slate-400">ID:</span> <span class="font-mono">{{ object.id_produk }}</span>
+              </span>
+              <span class="text-slate-300">|</span>
+              <span class="text-sm text-slate-500">
+                <span class="text-slate-400">Kategori:</span> {{ object.kategori.nama_kategori }}
+              </span>
+              <span class="text-slate-300">|</span>
+              <span class="text-sm font-semibold text-slate-700 font-mono">{{ object.harga_formatted }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- actions -->
+      <form method="post" class="mt-5 flex flex-wrap items-center justify-end gap-2">
+        {% csrf_token %}
+
+        <a href="{% url 'produk_list' %}"
+          class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+          Cancel
+        </a>
+
+        <button type="submit"
+          class="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-rose-700 transition-colors">
+          <!-- trash icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Delete
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
