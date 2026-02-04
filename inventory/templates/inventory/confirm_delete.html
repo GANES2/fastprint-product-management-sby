@@ -1,28 +1,27 @@
 {% extends "inventory/base.html" %}
 {% block title %}Hapus Produk{% endblock %}
-{% block crumb %}Products / Delete{% endblock %}
+{% block crumb %}Produk / Hapus Produk{% endblock %}
 
 {% block content %}
-<section class="max-w-[680px] mx-auto">
-  <div class="rounded-2xl bg-white shadow-soft border border-slate-200 overflow-hidden">
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in-0 zoom-in-95 duration-200">
 
-    <!-- header -->
-    <div class="px-6 py-5 border-b border-slate-200 flex items-center gap-3">
-      <!-- warning icon -->
-      <div class="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-rose-50 border border-rose-200 shrink-0">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-        </svg>
-      </div>
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">Delete Product</h1>
-        <p class="text-sm text-slate-500 mt-0.5">Konfirmasi sebelum menghapus data. Aksi ini tidak dapat dibatalkan.</p>
+  <!-- HEADER -->
+  <div class="p-6">
+    <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+      <!-- Left: Title -->
+      <div class="min-w-0">
+        <h1 class="text-2xl font-bold text-slate-900">Hapus Produk</h1>
+        <p class="mt-1 text-sm text-slate-600">
+          Tindakan ini akan menghapus data produk. Pastikan kamu yakin.
+        </p>
       </div>
     </div>
+  </div>
 
     <!-- body -->
-    <div class="px-6 py-6">
+    <div class="px-4 sm:px-6 py-6">
 
       <!-- produk info card -->
       <div class="rounded-xl border border-slate-200 bg-slate-50 p-5">
@@ -54,20 +53,19 @@
         {% csrf_token %}
 
         <a href="{% url 'produk_list' %}"
-          class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
-          Cancel
+          class="rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+          Batal
         </a>
 
         <button type="submit"
-          class="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-rose-700 transition-colors">
+          class="inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-rose-700 transition-colors">
           <!-- trash icon -->
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
           </svg>
-          Delete
-        </button>
+          Hapus
       </form>
     </div>
   </div>
-</section>
+</div>
 {% endblock %}

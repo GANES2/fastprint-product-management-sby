@@ -15,26 +15,39 @@ API_ENDPOINT = 'https://recruitment.fastprint.co.id/tes/api_tes_programmer'
 
 def get_md5_password():
     """
-    Generate password MD5 dari format: bisacoding-d-m-yy
-    Tanggal menggunakan hari ini tanpa leading zero.
+    Generate password MD5 dari format: bisacoding-tanggal-bulan-tahun
+    Contoh: bisacoding-5-2-26
     """
-    today = datetime.now()
-    day = today.day
-    month = today.month
-    year = today.year % 100
-    date_str = f"{day}-{month}-{year}"
-    password_plain = f"bisacoding-{date_str}"
+    now = datetime.now()  # Use local time
+    day = now.day
+    month = now.month
+    year = now.year % 100  # Last two digits
+    password_plain = f"bisacoding-{day}-{month}-{year}"
     return hashlib.md5(password_plain.encode()).hexdigest()
+
+
+def get_plain_password():
+    """
+    Generate password plain text dari format: bisacoding-tanggal-bulan-tahun
+    Contoh: bisacoding-5-2-26
+    """
+    now = datetime.now()  # Use local time
+    day = now.day
+    month = now.month
+    year = now.year % 100  # Last two digits
+    return f"bisacoding-{day}-{month}-{year}"
 
 
 def get_dynamic_username():
     """
-    Generate username dinamis: tesprogrammer-ddmmyyC16
-    Mengikuti waktu server.
+    Generate username sesuai format: tesprogrammer + tanggal + bulan + tahun + C01
+    Contoh: tesprogrammer050226C01
     """
-    today = datetime.now()
-    date_str = today.strftime('%d%m%y')  # ddmmyy
-    return f"tesprogrammer{date_str}C16"
+    now = datetime.now()  # Use local time
+    day = f"{now.day:02d}"
+    month = f"{now.month:02d}"
+    year = f"{now.year % 100:02d}"
+    return f"tesprogrammer{day}{month}{year}C01"
 
 
 def fetch_products_from_api():
@@ -43,7 +56,7 @@ def fetch_products_from_api():
     Returns: dict dengan data atau error.
     """
     username = os.getenv('FASTPRINT_USERNAME', get_dynamic_username())
-    password = os.getenv('FASTPRINT_PASSWORD_MD5', get_md5_password())
+    password = os.getenv('FASTPRINT_PASSWORD_MD5', get_plain_password())
 
     session = requests.Session()
 
@@ -100,14 +113,14 @@ def sync_products_from_api():
         products = data
     elif isinstance(data, dict):
         # Coba ambil dari key yang umum
-        products = data.get('data', data.get('products', data.get('items', [])))
-    
+        products = data.get('data', data.get('produk', data.get('items', [])))
+
     if not products:
-        return {'success': False, 'error': 'No products found in response'}
-    
+        return {'success': False, 'error': 'No produk found in response'}
+
     created_count = 0
     updated_count = 0
-    
+
     try:
         with transaction.atomic():
             for item in products:
@@ -115,11 +128,17 @@ def sync_products_from_api():
                 id_produk = item.get('id_produk') or item.get('id')
                 nama_produk = item.get('nama_produk') or item.get('nama') or item.get('name', '')
                 harga = item.get('harga') or item.get('price', 0)
-                
+
+                # Additional fields
+                brand = item.get('brand', '')
+                color = item.get('color', '')
+                stock = item.get('stock', 0)
+                image_url = item.get('image_url', '')
+
                 # Kategori
                 id_kategori = item.get('id_kategori') or item.get('kategori_id', 1)
                 nama_kategori = item.get('nama_kategori') or item.get('kategori', 'Uncategorized')
-                
+
                 # Status
                 id_status = item.get('id_status') or item.get('status_id', 1)
                 nama_status = item.get('nama_status') or item.get('status', 'Unknown')
@@ -145,6 +164,10 @@ def sync_products_from_api():
                     defaults={
                         'nama_produk': nama_produk,
                         'harga': int(harga) if harga else 0,
+                        'brand': brand,
+                        'color': color,
+                        'stock': int(stock) if stock else 0,
+                        'image_url': image_url,
                         'kategori': kategori,
                         'status': status,
                     }

@@ -38,6 +38,10 @@ class Produk(models.Model):
     id_produk = models.IntegerField(primary_key=True)
     nama_produk = models.CharField(max_length=255)
     harga = models.BigIntegerField(default=0)
+    brand = models.CharField(max_length=100, blank=True, default='')
+    color = models.CharField(max_length=50, blank=True, default='')
+    stock = models.IntegerField(default=0)
+    image_url = models.URLField(blank=True, default='')
     kategori = models.ForeignKey(
         Kategori,
         on_delete=models.PROTECT,
